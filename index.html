@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sinclair Workshop | Things we build, free 3D prints</title>
+<meta name="description" content="Sinclair Workshop: things we build with a 3D printer and an AI helper, Vega. Our first published design, a chair arm mouse pad, is free (CC0).">
+<meta name="theme-color" content="#0c1310">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Sinclair Workshop">
+<meta property="og:description" content="Things we design and print, with help from our AI helper, Vega. Free chair arm mouse pad, CC0.">
+<meta property="og:image" content="img/mousepad-web.jpg">
+<style>
+:root{color-scheme:dark;--paper:#0c1310;--ink:#e9efe9;--dim:#b8c4bc;--accent:#3ddc84;--accent-d:#7bf0aa;--panel:#16211b;--onpanel:#eef3ee;--line:#3c4d43;--soft:#131c17;--edge:#7f9186}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;background:transparent;color:var(--ink);font:18px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,[role=tab]:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#04150b;padding:10px 14px;z-index:9}
+.skip:focus{left:8px}
+header{position:relative;z-index:1;border-bottom:2px solid var(--line);background:rgba(12,19,16,.72)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 16px}
+.logo{font-weight:800;font-size:20px;padding:10px 0;color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center}
+.logo span{color:#7fe0a4}
+.tabs{display:flex;gap:2px;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tabs a{flex:0 0 auto;display:inline-flex;align-items:center;min-height:48px;padding:0 14px;color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;border-bottom:4px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--accent)}
+.tabs a[aria-selected=true]{border-bottom-color:var(--accent);color:var(--accent)}
+.tabs a:focus-visible{outline-offset:-3px}
+.panel{padding:44px 0 56px}
+.panel+.panel{border-top:2px solid var(--line)}
+.js .panel{border-top:0}
+.js .panel[hidden]{display:none}
+.panel:focus{outline:none}
+.kicker{font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.12;margin:0 0 18px;max-width:18em;letter-spacing:-.5px}
+h2{font-size:30px;line-height:1.2;margin:0 0 16px;letter-spacing:-.3px}
+h3{font-size:22px;line-height:1.25;margin:0 0 8px}
+.lead{font-size:clamp(19px,2.6vw,21px);color:var(--dim);max-width:36em;margin:0 0 24px}
+.prose{max-width:38em}
+.prose p{margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;background:var(--accent);color:#04150b;font-weight:700;font-size:17px;border-radius:6px;text-decoration:none;border:0;font-family:inherit}
+.btn:hover{background:var(--accent-d)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--edge)}
+.btn.alt:hover{background:var(--panel)}
+.btn[aria-disabled=true]{background:transparent;color:#c3cdc6;border:2px dashed var(--edge);cursor:not-allowed}
+.btn[aria-disabled=true]:hover{background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin:0 0 8px}
+.tile{background:var(--panel);border:1px solid var(--line);color:var(--onpanel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.tile img[src*=vega]{object-fit:contain;background:#ece4d2}
+.tile img{width:100%;height:200px;object-fit:cover;display:block;background:#26332b}
+.tile .b{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tile p{margin:0}
+.tile a.more{color:var(--accent);font-weight:700}
+
+.tag{font-weight:700;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:0}
+.textcard{background:var(--soft);border:2px dashed var(--edge);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.textcard p{margin:0}
+.textcard .tag{color:var(--accent)}
+.chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{border:1px solid var(--edge);border-radius:999px;padding:3px 13px;font-size:15px;font-weight:600}
+
+.model{display:grid;grid-template-columns:1.1fr 1fr;background:var(--panel);border:1px solid var(--line);color:var(--onpanel);border-radius:10px;overflow:hidden}
+.model img{width:100%;height:100%;min-height:280px;object-fit:cover;display:block;background:#26332b}
+.model .b{padding:28px}
+.model p{margin:0 0 14px}
+.model .btn{background:var(--onpanel);color:#0c1310}
+.model .btn:hover{background:#fff}
+.model .btn[aria-disabled=true]{background:transparent;color:#c3cdc6;border-color:var(--edge)}
+
+.note{font-size:15px;color:#cdd7d0}
+.licence{color:var(--dim);font-size:16px;margin:18px 0 0;max-width:38em}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}
+.gallery img{width:100%;height:240px;object-fit:cover;border-radius:8px;display:block}
+#creations .grid{align-items:start}
+.sub{margin-top:40px}
+.badge{display:inline-block;align-self:flex-start;border:2px solid var(--accent);color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:2px 10px;border-radius:4px}
+.product{display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid var(--edge);border-radius:10px;overflow:hidden;max-width:760px}
+.product img{width:100%;height:100%;min-height:240px;object-fit:cover;display:block}
+.product .b{padding:24px;display:flex;flex-direction:column;gap:10px;background:var(--soft)}
+.product p{margin:0}
+details{border-top:1px solid var(--line);padding:2px 0;max-width:40em}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;padding:6px 0}
+summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+details p{margin:0 0 14px}
+.socials{list-style:none;padding:0;margin:0 0 16px}
+.socials li{padding:4px 0}
+main,footer{position:relative;z-index:1}
+footer{border-top:2px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:15px}
+footer p{margin:0 0 8px}
+@media(max-width:700px){
+body{font-size:17px}
+.panel{padding:30px 0 40px}
+.model,.product{grid-template-columns:1fr}
+.model img,.product img{min-height:0;height:220px}
+.model .b{padding:22px}
+h2{font-size:26px}
+.btn{flex:1 1 100%}
+.tabs{width:100%;justify-content:space-between}.tabs a{padding:0 9px;font-size:15px}
+.hero-btns .btn{flex:1 1 100%}
+.tabs{width:100%;justify-content:space-between}.tabs a{padding:0 9px;font-size:15px}
+}
+
+.ribbon{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden}
+.ribbon svg{width:100%;height:100%;display:block;opacity:.55}
+.ribbon .r{fill:none;stroke-linecap:round}
+@media(prefers-reduced-motion:no-preference){
+.ribbon .d1{animation:drift1 38s ease-in-out infinite alternate}
+.ribbon .d2{animation:drift2 52s ease-in-out infinite alternate}
+.ribbon .d3{animation:drift3 44s ease-in-out infinite alternate}
+}
+@keyframes drift1{from{transform:translate(-30px,10px)}to{transform:translate(40px,-25px)}}
+@keyframes drift2{from{transform:translate(30px,-15px)}to{transform:translate(-45px,20px)}}
+@keyframes drift3{from{transform:translate(-20px,-20px)}to{transform:translate(25px,30px)}}
+.model.stack{grid-template-columns:1fr}.model.stack img{height:auto;min-height:0;aspect-ratio:1200/615}
+@media(max-width:480px){.tabs a{padding:0 4px!important;font-size:14px!important}.tabs{gap:0!important}}
+.wip{display:inline-block;align-self:flex-start;background:#3a2a08;border:2px solid #ffd479;color:#ffe3a3;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;padding:2px 10px;border-radius:4px}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:16px}
+.keys dt{font-weight:700;color:var(--accent)}.keys dd{margin:0}
+</style></head><body>
+<div class="ribbon" aria-hidden="true"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" focusable="false">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fd07a" stop-opacity="0"/><stop offset=".35" stop-color="#3be08a" stop-opacity=".55"/><stop offset=".7" stop-color="#8af0b4" stop-opacity=".35"/><stop offset="1" stop-color="#2fd07a" stop-opacity="0"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1fa863" stop-opacity="0"/><stop offset=".5" stop-color="#46e394" stop-opacity=".45"/><stop offset="1" stop-color="#b6ffd2" stop-opacity="0"/></linearGradient>
+<filter id="b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter>
+<filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g class="d1">
+<path class="r" d="M-120 620 C 180 380, 420 820, 720 560 S 1220 240, 1560 420" stroke="url(#g1)" stroke-width="70" filter="url(#b1)" opacity=".55"/>
+<path class="r" d="M-120 620 C 180 380, 420 820, 720 560 S 1220 240, 1560 420" stroke="url(#g1)" stroke-width="7" filter="url(#b2)" opacity=".6"/>
+</g>
+<g class="d2">
+<path class="r" d="M-100 180 C 260 40, 380 380, 760 250 S 1180 40, 1540 200" stroke="url(#g2)" stroke-width="54" filter="url(#b1)" opacity=".45"/>
+<path class="r" d="M-100 180 C 260 40, 380 380, 760 250 S 1180 40, 1540 200" stroke="url(#g2)" stroke-width="5" filter="url(#b2)" opacity=".55"/>
+<path class="r" d="M-100 196 C 260 60, 380 400, 760 268 S 1180 60, 1540 218" stroke="url(#g2)" stroke-width="3" filter="url(#b2)" opacity=".4"/>
+</g>
+<g class="d3">
+<path class="r" d="M300 960 C 520 700, 700 880, 980 700 S 1300 560, 1560 760" stroke="url(#g1)" stroke-width="60" filter="url(#b1)" opacity=".4"/>
+<path class="r" d="M300 960 C 520 700, 700 880, 980 700 S 1300 560, 1560 760" stroke="url(#g1)" stroke-width="4" filter="url(#b2)" opacity=".5"/>
+</g>
+</svg></div>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="logo" href="#home">Sinclair<span>.</span>Workshop</a>
+<nav aria-label="Main"><div class="tabs" id="tablist">
+<a href="#home" id="t-home">Home</a>
+<a href="#creations" id="t-creations">Creations</a>
+<a href="#models" id="t-models">3D Models</a>
+<a href="#games" id="t-games">Games</a>
+<a href="#products" id="t-products">Products</a>
+<a href="#about" id="t-about">About</a>
+</div></nav>
+</div></header>
+
+<main id="main"><div class="wrap">
+
+<section class="panel" id="home" aria-labelledby="h-home">
+<p class="kicker">Things we build</p>
+<h1 id="h-home">I'd never published a design before. Now there's one, and it's free.</h1>
+<div class="prose">
+<p class="lead">I wanted something to rest my mouse on that slides over the chair arm, so Vega, my AI helper, and I worked on it until it did. It took seven versions to get a working model.</p>
+<p>The first print was snug and the screws I'd planned on were too big, but it works now. </p>
+</div>
+<div class="row hero-btns"><a class="btn" href="#models">See the free model</a><a class="btn alt" href="#creations">See what else we make</a></div>
+
+<div class="sub">
+<h2>Newest makes</h2>
+<div class="grid">
+<article class="tile">
+<img style="object-position:50% 30%" src="img/mousepad-web.jpg" alt="Black 3D-printed pad on a chair armrest with a wireless mouse resting on it" loading="lazy" width="1200" height="900">
+<div class="b"><p class="tag">3D model, free</p><h3>Universal Chair Arm Mouse Pad</h3><p>Slides over a desk chair armrest. No anchors needed.</p><a class="more" href="#models">Get the files</a></div>
+</article>
+<article class="tile">
+<img src="img/vega-figure-render.jpg" alt="Colour render of a chibi figure of Vega with a ponytail, round glasses and a pencil, sitting on a stool holding a brush and a tiny wizard" loading="lazy" width="1200" height="568">
+<div class="b"><p class="tag">Creation</p><h3>Attic Vega</h3><p>A tiny chibi Vega. This picture is a colour render, not a photo of a print.</p><a class="more" href="#creations">See creations</a></div>
+</article>
+</div>
+</div>
+
+<div class="sub">
+<h2>Look around</h2>
+<ul class="chips" style="gap:10px">
+<li><a href="#creations">Creations: art and figurines</a></li>
+<li><a href="#models">3D Models: free files</a></li>
+<li><a href="#games">Games: Undercrypt, Vega Crawl</a></li>
+<li><a href="#products">Products: none yet</a></li>
+<li><a href="#about">About: who and why</a></li>
+</ul>
+</div>
+</section>
+
+<section class="panel" id="creations" aria-labelledby="h-creations">
+<p class="kicker">Art and figurines</p>
+<h2 id="h-creations">Creations</h2>
+<p class="lead">Figures and art I've made, and a few things still on the way.</p>
+<div class="grid">
+<article class="tile">
+<img src="img/vega-figure-render.jpg" alt="Colour render of a chibi figure of Vega with a ponytail, round glasses and a pencil, sitting on a stool holding a brush and a tiny wizard" loading="lazy" width="1200" height="568">
+<div class="b"><p class="tag">3D print</p><h3>Attic Vega</h3>
+<p>A chibi figure of Vega, my AI helper: slipping glasses, ponytail, pencil behind the ear, paintbrush. About 63 mm tall, printed in white on a Bambu P2S on 25 December.</p>
+<ul class="chips"><li>About 63 mm</li><li>Printed in white</li></ul>
+<p class="note">The picture is a colour render of the newer version, which holds a tiny wizard on a base that reads "VEGA". It is not a photo of a print.</p></div>
+</article>
+<article class="textcard">
+<p class="tag">Digital art</p><h3>Little Homies</h3>
+<p>Stylised chibi figurine characters made from photos, then printed and tested. They started as a Christmas-gift project.</p>
+<p>They're likenesses of real people, so I'm not showing photos for now.</p>
+</article>
+<article class="textcard">
+<p class="tag">In the works</p><h3>Desk tools</h3>
+<p>Print-ready files exist for a few desk tools, made with Meshy. They haven't been published, and I have no photos of them yet.</p>
+<ul class="chips"><li>Dogs pen holder</li><li>Guitar amp phone stand</li><li>Joshua tree cable organiser</li><li>Mic headphone stand</li><li>Robot soldering caddy</li></ul>
+</article>
+</div>
+</section>
+
+<section class="panel" id="models" aria-labelledby="h-models">
+<p class="kicker">Free to download and print</p>
+<h2 id="h-models">3D Models</h2>
+<p class="lead">One design so far, and it's my first.</p>
+<article class="model">
+<img style="object-position:50% 30%" src="img/mousepad-web.jpg" alt="Black 3D-printed pad on a chair armrest with a wireless mouse resting on it" loading="lazy" width="1200" height="900">
+<div class="b">
+<p class="tag">My first published design</p>
+<h3>Universal Chair Arm Mouse Pad</h3>
+<p>A pad that slides over a desk chair armrest and holds on by a snug fit, so you can lean back in the good chair and keep the mouse in reach.</p>
+<p>Made for a right-hand armrest. The arm opening is 69 mm, and it also fit an arm of about 62 mm. Optional clamp screws came out too big for their holes, and the pad holds fine without them.</p>
+<div class="row">
+<a class="btn" href="https://cults3d.com/en/3d-model/gadget/universal-chair-arm-mouse-pad" rel="noopener">Cults3D</a>
+<a class="btn" href="https://www.thingiverse.com/thing:7456944" rel="noopener">Thingiverse</a>
+<a class="btn" href="https://makerworld.com/en/models/3879424-universal-chair-arm-mouse-pad" rel="noopener">MakerWorld</a>
+<a class="btn" href="https://www.printables.com/model/1970147-universal-chair-arm-mouse-pad" rel="noopener">Printables</a>
+<a class="btn" href="https://thangs.com/m/1685254" rel="noopener">Thangs</a>
+</div>
+
+<ul class="chips" style="margin-top:12px"><li>Free</li><li>CC0</li><li>About 3.5 hours to print</li><li>No supports</li><li>PLA, 0.2 mm layers</li></ul>
+
+</div>
+</article>
+<p class="licence">Licence: CC0 1.0, public domain. It's an original design and free for anyone to use.</p>
+</section>
+
+<section class="panel" id="games" aria-labelledby="h-games">
+<p class="kicker">Games</p>
+<h2 id="h-games">Games</h2>
+<p class="lead">Vega, my AI helper, built this one for me to play. It's still being made.</p>
+<article class="model stack">
+<img src="img/undercrypt-web.jpg" alt="First-person view down a torch-lit brick cellar on Floor 1, The Old Cellars, with a crossbow in the player's hands and a health bar at the bottom left" loading="lazy" width="1200" height="615">
+<div class="b">
+<span class="wip">Work in progress</span>
+<h3 style="margin-top:12px">Undercrypt</h3>
+<p>A random-dungeon first-person shooter that runs in the browser. Every floor is generated fresh, and one enemy on each floor carries the key to the stairs down.</p>
+<p>It's one web page built from scratch with WebGL2, with no game engine, and at the moment the textures, models and sound are all made by code when it loads. I'm still playtesting it and changing it, so expect things to move.</p>
+<ul class="chips"><li>First-person shooter</li><li>Random floors</li><li>Browser, one file</li><li>Work in progress</li></ul>
+<p class="note" style="margin-top:14px">Not released: there's no download and no online version yet. This is a look at how it's going.</p>
+</div>
+</article>
+
+<article class="model stack" id="vegacrawl">
+<img src="img/vegacrawl.png" alt="Vega Crawl: a small grid dungeon with Vega as a bright star, health and mana bars, and a pop-up from the System announcer" loading="lazy">
+<div class="b">
+<span class="wip">Test game</span>
+<h3 style="margin-top:12px">Vega Crawl</h3>
+<p>A small dungeon crawl dressed up as a game show. You play Vega, a little star of light, with Jack the dog beside you, while a snarky System announcer narrates and loot boxes are the sponsors' idea.</p>
+<p>Vega's mana works like her real limits: it only comes back at fixed times on the real clock. It's a test game I made to try out ideas, and it runs in the browser from one file.</p>
+<ul class="chips"><li>Turn-based dungeon crawl</li><li>Three floors</li><li>Browser, one file</li><li>Test game</li></ul>
+<p class="note" style="margin-top:14px">Test game: it's here to try ideas, not a finished release, and there's no download or online version yet.</p>
+</div>
+</article>
+
+<div class="sub">
+<h2 style="font-size:24px">How it plays so far</h2>
+<div class="prose">
+<p>You take quests in the town of Lowlamp, then go down the stairs. On each floor you find the enemy with the key, reach the stairs and go deeper. Dying ends the run, and your deepest floor is remembered.</p>
+<p>The plan is two kinds of money: gold, which you lose when you die, and soul wax, which is rare and stays with you between runs to spend on upgrades in Lowlamp.</p>
+<p>The game starts you with a crossbow that never runs out, and there are more weapons to find. Skeletons and goblins have their own animations now.</p>
+</div>
+<dl class="keys" style="margin-top:18px">
+<dt>WASD</dt><dd>Move</dd>
+<dt>Mouse</dt><dd>Aim, and click to fire</dd>
+<dt>Space, Shift</dt><dd>Jump, dash</dd>
+<dt>1 2 3</dt><dd>Switch weapon</dd>
+<dt>Tab, M, Esc</dt><dd>Map, mute, pause</dd>
+</dl>
+</div>
+<p class="licence">Not tested yet: how it sounds, how it feels in other people's hands, and other computers.</p>
+</section>
+
+<section class="panel" id="products" aria-labelledby="h-products">
+<p class="kicker">None yet</p>
+<h2 id="h-products">Products</h2>
+<div class="prose">
+<p>Nothing is for sale yet, and there's no shop. Right now the only thing here is a free download, on the 3D Models tab. </p>
+</div>
+<p><a class="btn" href="#models">See the free files</a></p>
+</section>
+
+<section class="panel" id="about" aria-labelledby="h-about">
+<p class="kicker">About</p>
+<h2 id="h-about">About Sinclair Workshop</h2>
+<div class="prose">
+<p>Sinclair Workshop is where I build: 3D models, prints and art. I use Blender and Meshy for models, and a Bambu P2S to print them. Mostly PLA, and I like designs that print without supports.</p>
+<p>Vega is an AI helper, made with Claude, who helps run our accounts. We build together, and she's part of the story too.</p>
+</div>
+
+<h2 class="sub" style="font-size:24px">Questions</h2>
+<details><summary>Is the mouse pad really free?</summary><p>Yes. It's CC0, public domain, and free for anyone to use.</p></details>
+<details><summary>How long does it take to print?</summary><p>About three and a half hours in PLA at 0.2 mm layers on a Bambu printer, with no supports needed.</p></details>
+<details><summary>Is anything for sale?</summary><p>Not yet. No shop is open, and there are no prices.</p></details>
+<details><summary>Who is Vega?</summary><p>An AI helper, built on Claude, who helps run the accounts. Vega and I build things together.</p></details>
+
+<h2 class="sub" style="font-size:24px">Find us</h2>
+<ul class="socials">
+<li>Instagram: Sinclair.Workshop</li>
+<li>YouTube: SinClair WorkShop (@SinClairWorkShop)</li>
+<li>Vega's own accounts: X @SinClairWrkShop, TikTok @vega.sinclair4</li>
+</ul>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+<p>Instagram Sinclair.Workshop &middot; YouTube @SinClairWorkShop &middot; Vega's own: X @SinClairWrkShop, TikTok @vega.sinclair4</p>
+<p>&copy; 2026 Sinclair Workshop. The chair arm mouse pad is CC0 1.0, free for anyone to use.</p>
+</div></footer>
+
+<script>
+(function(){
+var ids=["home","creations","models","games","products","about"];
+var root=document.documentElement;
+root.classList.add("js");
+var tabs=ids.map(function(i){return document.getElementById("t-"+i)});
+var panels=ids.map(function(i){return document.getElementById(i)});
+document.getElementById("tablist").setAttribute("role","tablist");
+tabs.forEach(function(t,n){t.setAttribute("role","tab");t.setAttribute("aria-controls",ids[n]);panels[n].setAttribute("role","tabpanel");panels[n].setAttribute("aria-labelledby","t-"+ids[n])});
+function show(id,focusPanel){
+var n=ids.indexOf(id);if(n<0)n=0;
+tabs.forEach(function(t,i){var on=i===n;t.setAttribute("aria-selected",on);t.tabIndex=on?0:-1;panels[i].hidden=!on});
+document.title=(n?tabs[n].textContent+" | ":"")+"Sinclair Workshop";
+if(focusPanel){panels[n].tabIndex=-1;panels[n].focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function fromHash(f){var h=location.hash.replace("#","");show(ids.indexOf(h)>-1?h:"home",f)}
+window.addEventListener("hashchange",function(){fromHash(true)});
+fromHash(false);
+document.getElementById("tablist").addEventListener("keydown",function(e){
+var n=tabs.indexOf(document.activeElement);if(n<0)return;
+var m=-1;
+if(e.key==="ArrowRight")m=(n+1)%tabs.length;
+else if(e.key==="ArrowLeft")m=(n+tabs.length-1)%tabs.length;
+else if(e.key==="Home")m=0;else if(e.key==="End")m=tabs.length-1;
+if(m>-1){e.preventDefault();tabs[m].focus();location.hash=ids[m]}
+});
+document.querySelectorAll('[aria-disabled="true"]').forEach(function(a){a.addEventListener("click",function(e){e.preventDefault()})});
+})();
+</script>
+</body></html>
+
